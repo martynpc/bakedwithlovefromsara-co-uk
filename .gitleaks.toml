@@ -1,0 +1,32 @@
+# gitleaks configuration: the default ruleset plus the key shapes used across these sites.
+# Run locally: gitleaks git --config .gitleaks.toml .
+# CI runs it over the full history on every push (.github/workflows/secret-scan.yml).
+
+title = "bakedwithlovefromsara-co-uk"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "cloudflare-api-token-assigned"
+description = "Cloudflare API token assigned to a variable"
+regex = '''(?i)(CF_API_TOKEN|CLOUDFLARE_API_TOKEN|CF_API_KEY|CLOUDFLARE_API_KEY)\s*[=:]\s*["']?([A-Za-z0-9_-]{30,})'''
+secretGroup = 2
+
+[[rules]]
+id = "google-places-key-assigned"
+description = "Google API key assigned to a variable"
+regex = '''(?i)(GOOGLE_PLACES_API_KEY|GOOGLE_API_KEY|PLACES_API_KEY)\s*[=:]\s*["']?([A-Za-z0-9_-]{20,})'''
+secretGroup = 2
+
+[allowlist]
+description = "Placeholders and reviewed public values"
+regexes = [
+  '''YOUR_[A-Z_]+''',
+  '''REPLACE_ME''',
+]
+paths = [
+  '''\.env\.example$''',
+  '''\.gitleaks\.toml$''',
+  '''package-lock\.json$''',
+]
