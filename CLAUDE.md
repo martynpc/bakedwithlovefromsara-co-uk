@@ -48,7 +48,7 @@ Sara normally does this herself in Pages CMS (app.pagescms.org). To do it by han
 - Catch-all rule is Drop: any other address @bakedwithlovefromsara.co.uk is discarded.
 
 ## Content editing (Pages CMS)
-- Sara edits cakes and site details at app.pagescms.org as an email-invited collaborator on martynpc/bakedwithlovefromsara.
+- Sara edits cakes and site details at app.pagescms.org as an email-invited collaborator on martynpc/bakedwithlovefromsara-co-uk (renamed from martynpc/bakedwithlovefromsara; the old name redirects).
 - Every save is a commit to `main`; Cloudflare Pages rebuilds automatically. A failed build leaves the previous version live.
 - The content schema is deliberately lenient (blank optional fields default safely). Don't tighten it without updating `.pages.yml`.
 
